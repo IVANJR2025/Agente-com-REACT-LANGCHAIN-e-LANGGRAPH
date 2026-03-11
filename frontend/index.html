@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f766e">
+    <meta name="description" content="Assistente de supermercado - inventário, preços e atendimento">
+    <title>Assistente Supermercado | Agente REACT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app" id="app">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    <div>
+                        <h1>Assistente Supermercado</h1>
+                        <span class="subtitle">Inventário, preços e atendimento</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon" id="clearBtn" title="Nova conversa" aria-label="Limpar conversa">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="1 4 1 10 7 10"/>
+                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                        </svg>
+                    </button>
+                    <div class="status" id="status">
+                        <span class="status-dot"></span>
+                        <span>Conectado</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="chat-container">
+            <div class="chat-messages" id="messages">
+                <div class="welcome" id="welcome">
+                    <div class="welcome-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </div>
+                    <h2>Como posso ajudar?</h2>
+                    <p>Pergunte sobre produtos, preços, stock ou benefícios nutricionais.</p>
+                    <div class="suggestions">
+                        <button class="suggestion" data-msg="Qual o preço do leite?">Preço do leite</button>
+                        <button class="suggestion" data-msg="Tem pão em stock?">Stock de pão</button>
+                        <button class="suggestion" data-msg="Quanto custam leite, pão e manteiga?">Total da lista</button>
+                        <button class="suggestion" data-msg="Quais os benefícios do azeite?">Benefícios do azeite</button>
+                        <button class="suggestion" data-msg="Qual o produto mais caro?">Produto mais caro</button>
+                        <button class="suggestion" data-msg="Lista os produtos disponíveis">Ver catálogo</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <form class="chat-form" id="chatForm">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Escreva a sua pergunta..." 
+                        rows="1"
+                        maxlength="2000"
+                        required
+                        autocomplete="off"
+                    ></textarea>
+                    <button type="submit" class="btn-send" id="sendBtn" aria-label="Enviar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"/>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                        </svg>
+                    </button>
+                </form>
+                <p class="input-hint">O assistente pode cometer erros. Verifique informações importantes.</p>
+            </div>
+        </main>
+    </div>
+
+    <template id="messageTemplate">
+        <div class="message" data-role="">
+            <div class="message-avatar"></div>
+            <div class="message-content">
+                <div class="message-text"></div>
+            </div>
+        </div>
+    </template>
+
+    <template id="typingTemplate">
+        <div class="message message-assistant typing">
+            <div class="message-avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                </svg>
+            </div>
+            <div class="message-content">
+                <div class="typing-dots">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
